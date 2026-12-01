@@ -1372,7 +1372,7 @@ button.style.cssText = `
     root.id = 'flandres-noel';
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML = `<style>
-      #flandres-noel {position:fixed;inset:0;pointer-events:none!important;z-index:999990;overflow:hidden;--h:clamp(35px,7vw,100px);--w:clamp(20px,4.5vw,75px)}
+      #flandres-noel {position:fixed;inset:0;pointer-events:none!important;z-index:2147483647!important;overflow:hidden;--h:clamp(35px,7vw,100px);--w:clamp(20px,4.5vw,75px)}
       #flandres-noel * {pointer-events:none!important}
       #flandres-noel svg {position:absolute;display:block;overflow:hidden}
       #flandres-noel .haut {top:0;left:0;width:100%;height:var(--h)}
