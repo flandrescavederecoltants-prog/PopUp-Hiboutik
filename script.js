@@ -1414,3 +1414,45 @@ button.style.cssText = `
   function demarrer(){actualiser();setInterval(actualiser,60000);window.addEventListener('pageshow',actualiser);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer,{once:true});else demarrer();
 })();
+
+
+// 12. NEIGE DE NOEL - FLANDRES - V5
+(function () {
+  'use strict';
+  const id='flandres-noel-neige';
+  let root=null, timer=null;
+  function saison(d=new Date()){return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=3);}
+  function actualiser(){
+    if(!saison()){if(root)root.remove();root=null;return;}
+    if(root||!document.body||document.getElementById(id))return;
+    root=document.createElement('div');root.id=id;root.setAttribute('aria-hidden','true');
+    root.innerHTML=`<style>
+      #flandres-noel-neige{position:fixed;inset:0;z-index:999997!important;pointer-events:none!important;overflow:hidden;}
+      #flandres-noel-neige *{pointer-events:none!important;}
+      #flandres-noel-neige .flocon{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 2px #a5b9cd;opacity:var(--o);animation:flandres-chute var(--t) linear var(--d) infinite;}
+      @keyframes flandres-chute{0%{transform:translate3d(0,-12px,0)}33%{transform:translate3d(var(--a),34vh,0)}66%{transform:translate3d(var(--b),68vh,0)}100%{transform:translate3d(var(--a),calc(100vh + 20px),0)}}
+      #flandres-noel-neige .tapis{position:absolute;bottom:0;left:0;width:100%;height:clamp(20px,2.4vw,36px);display:block;}
+      @media(max-width:600px){#flandres-noel-neige .tapis{height:15px}#flandres-noel-neige .flocon:nth-of-type(n+23){display:none}}
+      @media(prefers-reduced-motion:reduce){#flandres-noel-neige .flocon{display:none}}
+    </style>
+    <svg class="tapis" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <linearGradient id="fl-snow-back" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#b9cddd"/></linearGradient>
+        <linearGradient id="fl-snow-front" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f4f9fc"/><stop offset="1" stop-color="#dce8f1"/></linearGradient>
+        <filter id="fl-snow-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="12"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+      </defs>
+      <path fill="url(#fl-snow-back)" d="M0 13 C35 4 58 9 91 19 S145 28 183 20 S242 6 280 15 S344 31 395 24 S465 12 501 21 S568 29 617 18 S687 9 733 22 S799 28 850 18 S916 6 957 16 S1014 30 1068 24 S1140 10 1190 19 S1255 28 1300 16 S1390 5 1440 12 V48 H0Z"/>
+      <path fill="url(#fl-snow-front)" filter="url(#fl-snow-grain)" d="M0 24 C46 15 71 30 115 30 S190 17 232 24 S299 35 346 28 S422 19 467 30 S536 35 585 27 S650 16 694 26 S771 38 820 28 S893 20 938 29 S1008 36 1055 28 S1125 18 1175 29 S1245 34 1295 25 S1380 15 1440 25 V48 H0Z"/>
+      <path d="M12 25 Q55 18 94 29 M250 26 Q290 34 327 30 M590 27 Q635 19 672 24 M1060 29 Q1110 20 1151 25 M1320 22 Q1370 16 1410 22" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+    </svg>`;
+    for(let i=0;i<48;i++){
+      const f=document.createElement('i');f.className='flocon';
+      const t=13+Math.random()*19;
+      const vars={'--x':Math.random()*100+'%','--s':(1.3+Math.random()*3.2)+'px','--o':.35+Math.random()*.55,'--t':t+'s','--d':-Math.random()*t+'s','--a':(Math.random()*50-25)+'px','--b':(Math.random()*70-35)+'px'};
+      Object.entries(vars).forEach(([k,v])=>f.style.setProperty(k,String(v)));root.appendChild(f);
+    }
+    document.body.appendChild(root);
+  }
+  function demarrer(){actualiser();timer=setInterval(actualiser,60000);window.addEventListener('pageshow',actualiser);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer,{once:true});else demarrer();
+})();
