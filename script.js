@@ -1458,7 +1458,7 @@ button.style.cssText = `
 })();
 
 
-// 13. SAPINS DE NOEL - FLANDRES - V7
+// 13. SAPINS DE NOEL - FLANDRES - V7.1
 (function(){
   'use strict';
   const id='flandres-noel-sapins';
@@ -1470,15 +1470,15 @@ button.style.cssText = `
     if(existant||!document.body)return;
     const root=document.createElement('div');root.id=id;root.setAttribute('aria-hidden','true');
     root.innerHTML=`<style>
-      #flandres-noel-sapins{position:fixed;inset:0;pointer-events:none!important;z-index:999997!important;overflow:hidden;}
-      #flandres-noel-sapins img{position:absolute;bottom:2px;height:auto;object-fit:contain;pointer-events:none!important;transform-origin:50% 95%;max-height:29vh;}
+      #flandres-noel-sapins{position:fixed;inset:0;pointer-events:none!important;z-index:999998!important;overflow:hidden;}
+      #flandres-noel-sapins img{position:absolute;bottom:clamp(8px,1.2vw,18px);height:auto;object-fit:contain;pointer-events:none!important;transform-origin:50% 95%;max-height:29vh;}
       #flandres-noel-sapins .gauche{left:0;width:clamp(70px,11vw,165px);transform:rotate(3deg);}
       #flandres-noel-sapins .droite{right:0;width:clamp(60px,9vw,140px);transform:rotate(-4deg);}
       @media(max-width:600px){#flandres-noel-sapins .gauche{width:clamp(32px,12vw,65px);max-height:15vh}#flandres-noel-sapins .droite{width:clamp(28px,10vw,55px);max-height:13vh}}
     </style>`;
     images.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='';img.className=i?'droite':'gauche';img.draggable=false;root.appendChild(img);});
     const neige=document.getElementById('flandres-noel-neige');
-    if(neige)neige.insertAdjacentElement('beforebegin',root);else document.body.appendChild(root);
+    if(neige)neige.insertAdjacentElement('afterend',root);else document.body.appendChild(root);
   }
   function demarrer(){actualiser();setInterval(actualiser,60000);window.addEventListener('pageshow',actualiser);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer,{once:true});else demarrer();
